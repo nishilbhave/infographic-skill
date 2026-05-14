@@ -1,0 +1,24 @@
+<main class="bbg-canvas">
+  <header class="bbg-title-row">
+    <h1 class="bbg-title"><span class="bbg-hl bbg-hl--green">{{title}}</span></h1>
+    <div class="bbg-wordmark">ByteByteGo</div>
+  </header>
+
+  <div>
+    <!--EACH:layers-->
+    <section class="bbg-layer bbg-layer--{{color}}">
+      <div class="bbg-layer-name">{{name}}</div>
+      <div class="bbg-layer-items">
+        <!--EACH:items-->
+        <div class="bbg-layer-item">
+          {{icon_raw}}
+          <span>{{label}}</span>
+        </div>
+        <!--/EACH-->
+      </div>
+    </section>
+    <!--/EACH-->
+  </div>
+
+  <!--IF:caption--><p class="bbg-caption">{{caption}}</p><!--/IF-->
+</main>

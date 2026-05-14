@@ -1,0 +1,19 @@
+{
+  "title": "Kafka Pub/Sub",
+  "publishers": [
+    { "icon": "icon:web-server",   "label": "Web App" },
+    { "icon": "icon:app-server",   "label": "Payments" },
+    { "icon": "icon:lambda",       "label": "Webhooks" }
+  ],
+  "broker": {
+    "icon": "icon:kafka",
+    "label": "Apache Kafka",
+    "topics": ["orders", "payments", "shipments"]
+  },
+  "subscribers": [
+    { "icon": "icon:microservice", "label": "Analytics",   "topic": "orders" },
+    { "icon": "icon:microservice", "label": "Email",       "topic": "payments" },
+    { "icon": "icon:microservice", "label": "Warehouse",   "topic": "shipments" }
+  ],
+  "caption": "Producers fan out events; consumers subscribe per topic."
+}

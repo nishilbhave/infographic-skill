@@ -1,0 +1,98 @@
+{
+  "title": "REST vs GraphQL vs gRPC",
+  "highlights": [
+    { "word": "REST",    "color": "green",  "joiner": "" },
+    { "word": "GraphQL", "color": "blue",   "joiner": "vs" },
+    { "word": "gRPC",    "color": "purple", "joiner": "vs" }
+  ],
+  "lanes": [
+    {
+      "name": "REST",
+      "color": "green",
+      "clients": [
+        { "icon": "icon:web-globe",  "label": "Web" },
+        { "icon": "icon:mobile-ui",  "label": "Mobile" },
+        { "icon": "icon:desktop-pc", "label": "Desktop" }
+      ],
+      "microservices": [
+        {
+          "avatar": "icon:dev-avatar-1",
+          "endpoints": ["/users/:id  GET", "/users  POST", "/users/:id  PUT"]
+        },
+        {
+          "avatar": "icon:clipboard-checks",
+          "endpoints": ["/orders/:id  GET", "/orders  POST"]
+        }
+      ],
+      "steps": [
+        {
+          "number": 1, "dir": "right", "label": "GET /users/123",
+          "codeBlock": { "text": "GET /users/123\nAccept: application/json" }
+        },
+        {
+          "number": 2, "dir": "left",  "label": "Response",
+          "codeBlock": { "text": "{\n  \"name\": \"Bob\",\n  \"orders\": [\"/orders/456\"]\n}" }
+        },
+        {
+          "number": 3, "dir": "right", "label": "GET /orders/456"
+        },
+        {
+          "number": 4, "dir": "left",  "label": "Response",
+          "codeBlock": { "text": "{\n  \"product\": \"abc\",\n  \"quantity\": 2\n}" }
+        }
+      ],
+      "caption": "Multiple round trips — client must chain requests."
+    },
+    {
+      "name": "GraphQL",
+      "color": "blue",
+      "clients": [
+        { "icon": "icon:web-globe",  "label": "Web" },
+        { "icon": "icon:mobile-ui",  "label": "Mobile" },
+        { "icon": "icon:desktop-pc", "label": "Desktop" }
+      ],
+      "microservices": [
+        {
+          "avatar": "icon:graphql-server",
+          "endpoints": ["/graphql  POST", "User { id name }", "Order { product qty }"]
+        }
+      ],
+      "steps": [
+        {
+          "number": 1, "dir": "right", "label": "POST /graphql",
+          "codeBlock": { "text": "query {\n  user(id:123) {\n    name\n    orders { product, qty }\n  }\n}" }
+        },
+        {
+          "number": 2, "dir": "left", "label": "Response",
+          "codeBlock": { "text": "{\n  \"user\": {\n    \"name\": \"Bob\",\n    \"orders\": [...]\n  }\n}" }
+        }
+      ],
+      "caption": "Single request — client gets the exact shape it asked for."
+    },
+    {
+      "name": "gRPC",
+      "color": "purple",
+      "clients": [
+        { "icon": "icon:microservice",  "label": "Service A" }
+      ],
+      "microservices": [
+        {
+          "avatar": "icon:microservice",
+          "endpoints": ["service Users", "  rpc GetUser", "  rpc ListUsers"]
+        }
+      ],
+      "steps": [
+        {
+          "number": 1, "dir": "right", "label": "getUser(123)",
+          "codeBlock": { "text": "rpc GetUser(\n  GetUserRequest\n) returns (User)" }
+        },
+        {
+          "number": 2, "dir": "left", "label": "Binary protobuf",
+          "codeBlock": { "text": "User {\n  id: 123\n  name: \"Bob\"\n}" }
+        }
+      ],
+      "caption": "HTTP/2 binary protobuf — feels like a local function call."
+    }
+  ],
+  "footerPills": ["Unary", "Server stream", "Client stream", "Bidirectional"]
+}

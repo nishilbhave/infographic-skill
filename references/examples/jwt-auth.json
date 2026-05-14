@@ -1,0 +1,28 @@
+{
+  "title": "JWT Authentication Flow",
+  "client": { "icon": "icon:end-user", "label": "User" },
+  "server": {
+    "icon": "icon:app-server",
+    "label": "Auth Server",
+    "endpoints": ["/login", "/me", "/refresh"]
+  },
+  "steps": [
+    {
+      "number": 1, "dir": "right", "label": "POST /login",
+      "codeBlock": { "text": "{\n  \"email\": \"a@b.com\",\n  \"password\": \"…\"\n}" }
+    },
+    {
+      "number": 2, "dir": "left", "label": "Issue JWT",
+      "codeBlock": { "text": "{\n  \"token\": \"eyJhbGciOi…\",\n  \"expiresIn\": 3600\n}" }
+    },
+    {
+      "number": 3, "dir": "right", "label": "GET /me  +  Bearer JWT",
+      "codeBlock": { "text": "Authorization:\n  Bearer eyJhbGciOi…" }
+    },
+    {
+      "number": 4, "dir": "left", "label": "Verify + respond",
+      "codeBlock": { "text": "{\n  \"id\": 42,\n  \"email\": \"a@b.com\"\n}" }
+    }
+  ],
+  "caption": "Stateless tokens — server verifies signature, no session lookup."
+}

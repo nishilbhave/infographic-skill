@@ -1,0 +1,22 @@
+{
+  "title": "Monolith → Microservices",
+  "before": {
+    "label": "Monolith",
+    "items": [
+      { "icon": "icon:monolith",     "label": "One deployable app" },
+      { "icon": "icon:sql-db",       "label": "Single shared DB" },
+      { "icon": "icon:dev-avatar-1", "label": "All-team commits" },
+      { "icon": "icon:retry",        "label": "All-or-nothing deploys" }
+    ]
+  },
+  "after": {
+    "label": "Microservices",
+    "items": [
+      { "icon": "icon:api-gateway",  "label": "API gateway routes traffic" },
+      { "icon": "icon:microservice", "label": "Independent services" },
+      { "icon": "icon:postgres",     "label": "Per-service stores" },
+      { "icon": "icon:lambda",       "label": "Deploy services independently" }
+    ]
+  },
+  "caption": "Splitting the monolith trades one deploy unit for independent service boundaries."
+}

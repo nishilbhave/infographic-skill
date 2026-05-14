@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Build artifacts (regenerate via `node scripts/render.js`)
+out/
+
+# Node
+node_modules/

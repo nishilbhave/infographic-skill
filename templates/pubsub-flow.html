@@ -1,0 +1,45 @@
+<main class="bbg-canvas">
+  <header class="bbg-title-row">
+    <h1 class="bbg-title"><span class="bbg-hl bbg-hl--blue">{{title}}</span></h1>
+    <div class="bbg-wordmark">ByteByteGo</div>
+  </header>
+
+  <section class="bbg-lane bbg-lane--purple">
+    <div class="bbg-pubsub">
+      <div class="bbg-pubsub-col">
+        <span class="bbg-subbox-title" style="position:relative; left:0; top:0; margin-bottom:4px;">Publishers</span>
+        <!--EACH:publishers-->
+        <div class="bbg-client-item">
+          {{icon_raw}}
+          <span>{{label}}</span>
+        </div>
+        <!--/EACH-->
+      </div>
+
+      <div class="bbg-broker">
+        {{broker.icon_raw}}
+        <span class="bbg-broker-title">{{broker.label}}</span>
+        <!--IF:broker.topics-->
+        <div style="display:flex; flex-direction:column; gap:6px; align-items:center;">
+          <!--EACH:broker.topics-->
+          <span class="bbg-topic-pill">{{value}}</span>
+          <!--/EACH-->
+        </div>
+        <!--/IF-->
+      </div>
+
+      <div class="bbg-pubsub-col">
+        <span class="bbg-subbox-title" style="position:relative; left:0; top:0; margin-bottom:4px;">Subscribers</span>
+        <!--EACH:subscribers-->
+        <div class="bbg-client-item">
+          {{icon_raw}}
+          <span>{{label}}</span>
+          <!--IF:topic--><span class="bbg-endpoint">{{topic}}</span><!--/IF-->
+        </div>
+        <!--/EACH-->
+      </div>
+    </div>
+
+    <!--IF:caption--><p class="bbg-caption">{{caption}}</p><!--/IF-->
+  </section>
+</main>

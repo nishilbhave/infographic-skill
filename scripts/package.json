@@ -1,0 +1,7 @@
+{
+  "name": "bytebytego-diagram-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CLI tooling for the bytebytego-diagram Claude skill. Zero npm deps."
+}

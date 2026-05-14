@@ -1,0 +1,75 @@
+<main class="bbg-canvas">
+  <header class="bbg-title-row">
+    <h1 class="bbg-title">
+      <!--EACH:highlights-->
+      <!--IF:joiner--><span class="vs">{{joiner}}</span><!--/IF-->
+      <span class="bbg-hl bbg-hl--{{color}}">{{word}}</span>
+      <!--/EACH-->
+    </h1>
+    <div class="bbg-wordmark">ByteByteGo</div>
+  </header>
+
+  <div class="bbg-lanes">
+    <!--EACH:lanes-->
+    <section class="bbg-lane bbg-lane--{{color}}">
+      <div class="bbg-lane-pill">{{name}}</div>
+
+      <div class="bbg-lane-body">
+        <div class="bbg-subbox bbg-subbox--clients">
+          <span class="bbg-subbox-title">Client</span>
+          <!--EACH:clients-->
+          <div class="bbg-client-item">
+            {{icon_raw}}
+            <span>{{label}}</span>
+          </div>
+          <!--/EACH-->
+        </div>
+
+        <div class="bbg-flow">
+          <!--EACH:steps-->
+          <div class="bbg-step bbg-step--{{dir}}">
+            <div class="bbg-step-arrow">
+              <svg viewBox="0 0 200 28" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <marker id="head-right-{{$index}}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+                </defs>
+                <line x1="6" y1="14" x2="194" y2="14" stroke="#0F172A" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#head-right-{{$index}})"/>
+              </svg>
+              <span class="bbg-num">{{number}}</span>
+              <!--IF:label--><span class="bbg-step-label">{{label}}</span><!--/IF-->
+            </div>
+          </div>
+          <!--IF:codeBlock-->
+          <pre class="bbg-code">{{codeBlock.text_raw}}</pre>
+          <!--/IF-->
+          <!--/EACH-->
+        </div>
+
+        <div class="bbg-subbox bbg-subbox--services">
+          <span class="bbg-subbox-title">Microservices</span>
+          <!--EACH:microservices-->
+          <div class="bbg-service-group">
+            {{avatar_raw}}
+            <div class="bbg-service-endpoints">
+              <!--EACH:endpoints-->
+              <span class="bbg-endpoint">{{value}}</span>
+              <!--/EACH-->
+            </div>
+          </div>
+          <!--/EACH-->
+        </div>
+      </div>
+
+      <!--IF:caption--><p class="bbg-caption">{{caption}}</p><!--/IF-->
+    </section>
+    <!--/EACH-->
+  </div>
+
+  <!--IF:footerPills-->
+  <div class="bbg-footer-pills">
+    <!--EACH:footerPills-->
+    <span class="bbg-fpill">{{value}}</span>
+    <!--/EACH-->
+  </div>
+  <!--/IF-->
+</main>

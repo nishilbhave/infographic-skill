@@ -1,0 +1,42 @@
+{
+  "title": "Layered Web Architecture",
+  "layers": [
+    {
+      "name": "Clients",
+      "color": "peach",
+      "items": [
+        { "icon": "icon:web-globe",  "label": "Web" },
+        { "icon": "icon:mobile-ui",  "label": "Mobile" },
+        { "icon": "icon:desktop-pc", "label": "Desktop" }
+      ]
+    },
+    {
+      "name": "Edge",
+      "color": "green",
+      "items": [
+        { "icon": "icon:api-gateway",   "label": "API Gateway" },
+        { "icon": "icon:load-balancer", "label": "Load Balancer" },
+        { "icon": "icon:web-server",    "label": "Web Server" }
+      ]
+    },
+    {
+      "name": "Application",
+      "color": "blue",
+      "items": [
+        { "icon": "icon:microservice", "label": "Users" },
+        { "icon": "icon:microservice", "label": "Orders" },
+        { "icon": "icon:lambda",       "label": "Notifications" }
+      ]
+    },
+    {
+      "name": "Data",
+      "color": "purple",
+      "items": [
+        { "icon": "icon:postgres", "label": "Postgres" },
+        { "icon": "icon:redis",    "label": "Redis cache" },
+        { "icon": "icon:kafka",    "label": "Kafka events" }
+      ]
+    }
+  ],
+  "caption": "Clients hit the edge, app tier orchestrates, data tier persists."
+}

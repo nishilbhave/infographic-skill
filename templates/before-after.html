@@ -1,0 +1,44 @@
+<main class="bbg-canvas">
+  <header class="bbg-title-row">
+    <h1 class="bbg-title"><span class="bbg-hl bbg-hl--red">{{title}}</span></h1>
+    <div class="bbg-wordmark">ByteByteGo</div>
+  </header>
+
+  <div class="bbg-ba">
+    <section class="bbg-ba-side bbg-ba-side--red">
+      <div class="bbg-ba-label">
+        <span class="bbg-hl bbg-hl--red">{{before.label}}</span>
+      </div>
+      <div class="bbg-ba-items">
+        <!--EACH:before.items-->
+        <div class="bbg-ba-item">
+          {{icon_raw}}
+          <span>{{label}}</span>
+          <!--IF:$first-->
+          <svg class="bbg-x-mark" viewBox="0 0 22 22" aria-hidden="true">
+            <circle cx="11" cy="11" r="10" fill="#FCE7E7" stroke="#0F172A" stroke-width="2"/>
+            <path d="M6,6 L16,16 M16,6 L6,16" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <!--/IF-->
+        </div>
+        <!--/EACH-->
+      </div>
+    </section>
+
+    <section class="bbg-ba-side bbg-ba-side--green">
+      <div class="bbg-ba-label">
+        <span class="bbg-hl bbg-hl--green">{{after.label}}</span>
+      </div>
+      <div class="bbg-ba-items">
+        <!--EACH:after.items-->
+        <div class="bbg-ba-item">
+          {{icon_raw}}
+          <span>{{label}}</span>
+        </div>
+        <!--/EACH-->
+      </div>
+    </section>
+  </div>
+
+  <!--IF:caption--><p class="bbg-caption">{{caption}}</p><!--/IF-->
+</main>
