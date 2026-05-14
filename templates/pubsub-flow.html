@@ -6,12 +6,22 @@
 
   <section class="bbg-lane bbg-lane--purple">
     <div class="bbg-pubsub">
-      <div class="bbg-pubsub-col">
+      <div class="bbg-pubsub-col bbg-pubsub-col--out">
         <span class="bbg-subbox-title" style="position:relative; left:0; top:0; margin-bottom:4px;">Publishers</span>
         <!--EACH:publishers-->
-        <div class="bbg-client-item">
-          {{icon_raw}}
-          <span>{{label}}</span>
+        <div class="bbg-pubsub-row">
+          <div class="bbg-client-item">
+            {{icon_raw}}
+            <span>{{label}}</span>
+          </div>
+          <svg class="bbg-pubsub-arrow" viewBox="0 0 64 26" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="ps-out-{{$index}}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/>
+              </marker>
+            </defs>
+            <line x1="2" y1="13" x2="58" y2="13" stroke="#0F172A" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ps-out-{{$index}})"/>
+          </svg>
         </div>
         <!--/EACH-->
       </div>
@@ -28,13 +38,23 @@
         <!--/IF-->
       </div>
 
-      <div class="bbg-pubsub-col">
+      <div class="bbg-pubsub-col bbg-pubsub-col--in">
         <span class="bbg-subbox-title" style="position:relative; left:0; top:0; margin-bottom:4px;">Subscribers</span>
         <!--EACH:subscribers-->
-        <div class="bbg-client-item">
-          {{icon_raw}}
-          <span>{{label}}</span>
-          <!--IF:topic--><span class="bbg-endpoint">{{topic}}</span><!--/IF-->
+        <div class="bbg-pubsub-row">
+          <svg class="bbg-pubsub-arrow" viewBox="0 0 64 26" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="ps-in-{{$index}}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/>
+              </marker>
+            </defs>
+            <line x1="2" y1="13" x2="58" y2="13" stroke="#0F172A" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ps-in-{{$index}})"/>
+          </svg>
+          <div class="bbg-client-item">
+            {{icon_raw}}
+            <span>{{label}}</span>
+            <!--IF:topic--><span class="bbg-endpoint">{{topic}}</span><!--/IF-->
+          </div>
         </div>
         <!--/EACH-->
       </div>

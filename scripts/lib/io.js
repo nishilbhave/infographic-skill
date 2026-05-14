@@ -2,7 +2,7 @@
 
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { join, dirname, isAbsolute } from 'node:path';
+import { join, dirname, isAbsolute, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
 import { platform } from 'node:os';
@@ -77,10 +77,15 @@ ${body}
 }
 
 // If output lives inside the skill folder, use a relative href so the file is portable.
+// The href must be relative to the output file's directory — emitting a literal "icons"
+// breaks when output is in a subdirectory like out/, since the browser resolves
+// src="icons/..." against the output's URL (out/icons/...) not the skill root.
 // Otherwise, use a file:// absolute href so icons resolve when opened in browser.
 function computeIconBaseHref(outPath) {
   const abs = isAbsolute(outPath) ? outPath : join(process.cwd(), outPath);
-  if (abs.startsWith(SKILL_DIR)) return 'icons';
+  if (abs.startsWith(SKILL_DIR)) {
+    return relative(dirname(abs), ICONS_DIR) || '.';
+  }
   // pathToFileURL handles Windows drive letters and backslash conversion;
   // raw string concat would yield invalid `file://C:\Users\…` URLs on Win32.
   return pathToFileURL(ICONS_DIR).href;

@@ -41,7 +41,19 @@ test('computeIconBaseHref returns a parseable file:// URL for outputs outside th
   assert.doesNotThrow(() => new URL(out));
 });
 
-test('computeIconBaseHref returns relative "icons" for outputs inside the skill dir', () => {
-  const inside = join(SKILL_DIR, 'out', 'x.html');
+test('computeIconBaseHref returns "icons" when output sits at skill root', () => {
+  const inside = join(SKILL_DIR, 'x.html');
   assert.equal(computeIconBaseHref(inside), 'icons');
+});
+
+test('computeIconBaseHref returns "../icons" when output is in out/ subdirectory', () => {
+  // Regression: a literal "icons" href breaks because the browser resolves
+  // src="icons/..." relative to out/x.html → out/icons/... which doesn't exist.
+  const inside = join(SKILL_DIR, 'out', 'x.html');
+  assert.equal(computeIconBaseHref(inside), '../icons');
+});
+
+test('computeIconBaseHref returns "../../icons" for deeper nesting', () => {
+  const inside = join(SKILL_DIR, 'out', 'sub', 'x.html');
+  assert.equal(computeIconBaseHref(inside), '../../icons');
 });

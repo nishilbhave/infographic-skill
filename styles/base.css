@@ -400,18 +400,44 @@ html, body {
   gap: 14px;
   align-items: center;
 }
+.bbg-pubsub-col--out { align-items: flex-end; }
+.bbg-pubsub-col--in  { align-items: flex-start; }
+.bbg-pubsub-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bbg-pubsub-arrow {
+  width: 64px;
+  height: 26px;
+  flex-shrink: 0;
+  display: block;
+  overflow: visible;
+}
+.bbg-pubsub-arrow line { animation: bbg-march 1.6s linear infinite; }
 
 /* Layered-arch specifics */
+.bbg-layer-stack { display: flex; flex-direction: column; }
 .bbg-layer {
   border-radius: 20px;
   padding: 18px 22px;
-  margin-bottom: 14px;
+  margin-bottom: 4px;
   position: relative;
 }
 .bbg-layer--green  { background: var(--bbg-green); }
 .bbg-layer--blue   { background: var(--bbg-blue); }
 .bbg-layer--purple { background: var(--bbg-purple); }
 .bbg-layer--peach  { background: var(--bbg-peach); }
+.bbg-layer--red    { background: var(--bbg-red); }
+.bbg-layer-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 22px;
+  margin: 2px 0 6px;
+}
+.bbg-layer-connector svg { width: 26px; height: 22px; display: block; }
+.bbg-layer-connector:last-child { display: none; }
 .bbg-layer-name {
   font-weight: 800;
   font-size: 16px;
@@ -435,9 +461,18 @@ html, body {
 /* Before-after specifics */
 .bbg-ba {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr auto 1fr;
   gap: 24px;
+  align-items: center;
 }
+.bbg-ba-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+}
+.bbg-ba-divider svg { width: 90px; height: 60px; display: block; overflow: visible; }
+.bbg-ba-divider svg line { animation: bbg-march 1.6s linear infinite; }
 .bbg-ba-side {
   border-radius: 22px;
   padding: 24px;
