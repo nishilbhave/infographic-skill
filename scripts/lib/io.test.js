@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { shellHtml } from './io.js';
+import { join } from 'node:path';
+import { shellHtml, computeIconBaseHref, ICONS_DIR, SKILL_DIR } from './io.js';
 
 test('shellHtml escapes <title> against script injection', () => {
   const out = shellHtml({
@@ -30,4 +31,17 @@ test('shellHtml escapes ampersands and quotes in title', () => {
 test('shellHtml renders normal titles untouched (no over-escape)', () => {
   const out = shellHtml({ title: 'Hello World', body: '', styles: '' });
   assert.match(out, /<title>Hello World<\/title>/);
+});
+
+test('computeIconBaseHref returns a parseable file:// URL for outputs outside the skill dir', () => {
+  // pathToFileURL guarantees correctness on both POSIX and Windows;
+  // raw string concat would have produced `file://C:\Users\…` on Win32.
+  const out = computeIconBaseHref('/tmp/elsewhere/foo.html');
+  assert.match(out, /^file:\/\//);
+  assert.doesNotThrow(() => new URL(out));
+});
+
+test('computeIconBaseHref returns relative "icons" for outputs inside the skill dir', () => {
+  const inside = join(SKILL_DIR, 'out', 'x.html');
+  assert.equal(computeIconBaseHref(inside), 'icons');
 });

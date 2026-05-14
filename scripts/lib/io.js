@@ -3,7 +3,7 @@
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, dirname, isAbsolute } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
 import { platform } from 'node:os';
 
@@ -81,7 +81,9 @@ ${body}
 function computeIconBaseHref(outPath) {
   const abs = isAbsolute(outPath) ? outPath : join(process.cwd(), outPath);
   if (abs.startsWith(SKILL_DIR)) return 'icons';
-  return `file://${ICONS_DIR}`;
+  // pathToFileURL handles Windows drive letters and backslash conversion;
+  // raw string concat would yield invalid `file://C:\Users\…` URLs on Win32.
+  return pathToFileURL(ICONS_DIR).href;
 }
 
 async function render({ templateName, data, outPath, doOpen = true }) {

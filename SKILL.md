@@ -93,6 +93,8 @@ Three constructs only (parsed by `scripts/lib/template.js`):
 
 No expressions, no helpers, no partials. EACH and IF nest.
 
+Limits (`scripts/lib/template.js:22`): no array indexing (`{{items[0].name}}` is not supported), no helpers (`{{upper(name)}}`), no partials (`{{> header}}`). Slot regex is `\{\{\s*([\w.$]+)\s*\}\}` — accepts dot paths and the `$index` / `$index1` / `$first` / `$last` variables exposed inside EACH, nothing else.
+
 ## Color tokens
 
 | Token | Pastel fill | Accent | Use |
